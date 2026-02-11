@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}All Products {% endblock %}
+
+{% block content %}
+<div>
+    <header>
+        <div>
+
+        </div>
+    </header>
+
+
+    <div>
+        {% for prod in all_products %}
+            <div>
+                <div>
+                    <img src="{{prod.image.url}}" class="prod-image">
+                </div>
+                <div>
+                    <a href="{% url 'products:product_detail' prod.slug %}"><h4>{{prod.name}}</h4></a>
+                    <p>{{prod.price}}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+    
+
+
+{% endblock %}
